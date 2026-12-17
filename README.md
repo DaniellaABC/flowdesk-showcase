@@ -16,7 +16,7 @@ I built FlowDesk to reduce the time people spend copying values between spreadsh
 
 ## Windows desktop and optional accounts
 
-[Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest/download/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/tag/v7.0.1) · [Account](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#account) · [Feedback](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#feedback)
+[Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest/download/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest) · [Account](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#account) · [Feedback](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#feedback)
 
 The unsigned 7.0 Windows preview bundles its runtime, lets you choose an installation folder, and includes a Start menu shortcut and an uninstaller. The public web tools remain available to guests. The separate membership site offers voluntary registration with your ChatGPT account, opt-in export counts and a survey. Real charging is off. In either workspace you can add a local language pack from the language menu.
 
@@ -35,3 +35,9 @@ Files and text are processed in memory in your browser. Only display preferences
 Use regular rectangular .xlsx or UTF-8 CSV files, up to 16 files and 12 MB total. Hidden rows count. Formulas require cached values and dates can appear as serials. Keep leading-zero IDs as text. Exports contain values. Matching requires unique nonblank reference keys and keeps unmatched source rows visible. Check the output before using it. The public web edition runs offline after caching or as a separate standalone HTML. Advanced local integrations are outside the scope of Lite.
 
 See [maintenance](MAINTENANCE.md) for the release process.
+
+## Optional local memory
+
+Select **On this device** to remember the last tool and cleanup settings on this browser profile. Saving drafts in plain text is a separate choice. Workbooks are excluded. Clear the saved profile before handing the device to someone else. The random device ID never establishes identity or grants privileges.
+
+网页的「本机记忆」默认关闭。开启后会保存上次使用的工具和清理选项，文字草稿可单独选择明文保存。清除网站数据会删除记录。桌面版 7.0.2 在「工具与反馈」中提供相同选项。普通邮箱登录功能尚未接通发信服务，默认未开启。当前没有真实扣款。

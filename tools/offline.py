@@ -6,6 +6,8 @@ site=root/'docs'
 out=root/'dist'/'FlowDesk_Office.html'
 out.parent.mkdir(exist_ok=True)
 html=(site/'index.html').read_text(encoding='utf-8')
+html=html.replace('  <script src="assets/email.js"></script>','')
+html=re.sub(r'connect-src https://[a-z0-9]{20}\.supabase\.co;', "connect-src 'none';",html)
 def inline(m):
     path=site/m[1]
     data=path.read_text(encoding='utf-8')
