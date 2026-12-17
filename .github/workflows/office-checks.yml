@@ -24,6 +24,13 @@ jobs:
         run: |
           python3 -m http.server 8422 --bind 127.0.0.1 --directory docs >/dev/null 2>&1 &
           node tests/browser.cjs
+      - name: Test email sign-in in an isolated copy with mocked network calls
+        run: |
+          mkdir -p "$RUNNER_TEMP/mail"
+          cp -R docs tools "$RUNNER_TEMP/mail/"
+          python3 "$RUNNER_TEMP/mail/tools/enable_email.py" abcdefghijklmnopqrst sb_publishable_abcdefghijklmnop --test-copy
+          python3 -m http.server 8423 --bind 127.0.0.1 --directory "$RUNNER_TEMP/mail/docs" >/dev/null 2>&1 &
+          node tests/mail-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

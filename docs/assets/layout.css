@@ -86,3 +86,11 @@ button:hover{filter:brightness(1.09)}button:disabled{opacity:.42;cursor:default}
 .memstrip button{font-size:.9rem;padding:.35rem .85rem;min-height:2rem}
 #localPanel code{overflow-wrap:anywhere}#localPanel .actions{flex-wrap:wrap}
 #localPanel label{display:flex;gap:.6rem}#localPanel input[type=checkbox]{width:1.2rem;min-width:1.2rem}
+#mailPanel{width:min(92vw,570px)}
+#mailPanel .mailrow{display:flex;gap:.65rem;flex-wrap:wrap;margin:.42rem 0 1rem}
+#mailPanel input{flex:1 1 14rem;min-width:0;max-width:100%}
+#mailPanel code{overflow-wrap:anywhere}
+#mailPanel #mcode{letter-spacing:.15em;font-variant-numeric:tabular-nums}
+#mailPanel .actions{flex-wrap:wrap}
+#mailPanel label{font-weight:600}
+#mailPanel [role=status]{font-size:.93rem;line-height:1.5}
