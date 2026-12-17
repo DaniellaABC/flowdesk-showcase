@@ -16,7 +16,7 @@ I built FlowDesk to reduce the time people spend copying values between spreadsh
 
 ## Windows desktop and optional accounts
 
-[Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.0/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/tag/v7.0.0) · [Account](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#account) · [Feedback](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#feedback)
+[Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest/download/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/tag/v7.0.1) · [Account](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#account) · [Feedback](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#feedback)
 
 The unsigned 7.0 Windows preview bundles its runtime, lets you choose an installation folder, and includes a Start menu shortcut and an uninstaller. The public web tools remain available to guests. The separate membership site offers voluntary registration with your ChatGPT account, opt-in export counts and a survey. Real charging is off. In either workspace you can add a local language pack from the language menu.
 
