@@ -51,8 +51,8 @@ function readPack(p){
  if(!p||typeof p.code!=='string'||!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/.test(p.code)||baseLanguages.includes(p.code)||typeof p.name!=='string'||!p.name.trim()||p.name.length>36||/[<>&"\u0000-\u001f]/.test(p.name)||!p.strings||typeof p.strings!=='object')throw Error('JSON');
  const strings=Object.create(null);
  for(const [k,v] of Object.entries(p.strings)){
-  if(!Object.hasOwn(phraseBook,k)||!v)continue;
-  if(typeof v!=='string'||v.length>1500||/[<>&"\u0000-\u001f]/.test(v))throw Error(k);
+  if(!Object.hasOwn(phraseBook,k)||!v||v===phraseBook[k])continue;
+  if(typeof v!=='string'||v.length>1500||/[<>"\u0000-\u001f]/.test(v))throw Error(k);
   if(v.trim())strings[k]=v.trim()
  }
  if(!Object.keys(strings).length)throw Error('strings');

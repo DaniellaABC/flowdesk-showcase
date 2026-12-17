@@ -13,7 +13,7 @@
  assert.throws(()=>transformText({source:'Name,Day\nZ,Mon',pattern:'{X}'},true));
  assert.throws(()=>transformText({source:'Name,Day\nZ,',pattern:'{Day}'},true));
  assert.equal(h('<b>'), '&lt;b&gt;');
- const sample=readPack({code:'es',name:'Español',strings:{'功能指南':'Guía'}});
+ const sample=readPack({code:'es',name:'Español',strings:{...phraseBook,'功能指南':'Guía'}});
  packs.es=sample;lang='es';assert.equal(featureNames().guide,'Guía');assert.equal(featureNames().sum,'Group & calculate');
  assert.throws(()=>readPack({code:'en',name:'invalid',strings:{'功能指南':'abc'}}));
  assert.throws(()=>readPack({code:'it',name:'x',strings:{'功能指南':'<img>'}}));
