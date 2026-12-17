@@ -54,3 +54,26 @@ button:hover{filter:brightness(1.09)}button:disabled{opacity:.42;cursor:default}
 @media(max-width:1250px){header{gap:10px} header .brand span{display:none}}
 @media(max-width:1100px){header nav{order:3;flex:1 0 100%} header nav button{flex:1}}
 @media(max-width:550px){header{display:flex;justify-content:center;gap:10px} header .brand{width:100%;justify-content:center} .controls{width:100%;justify-content:center;flex-wrap:wrap} #shareView{font-size:.86rem;padding:6px 10px} .hero h1{font-size:2.05rem}}
+
+/* Office home */
+#story{padding-top:clamp(30px,4vw,62px)}
+#story h1{font-size:clamp(2rem,3.25vw,3.2rem);margin:.65rem 0 0;line-height:1.22}
+#story>p{margin:.65rem 0 1.8rem;font-size:1.04rem}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.feature{border:1px solid var(--line);border-radius:18px;padding:1.35rem 1.4rem;background:var(--panel);color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
+.feature:hover,.feature:focus-visible{border-color:var(--accent);background:var(--over)}
+.feature div{display:flex;align-items:center;gap:.6rem;color:var(--accent)}
+.feature svg{width:2.2rem;height:2.2rem;padding:.48rem;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;background:var(--tint);border-radius:10px}
+.feature span{margin-left:auto;font-size:1.32rem}.feature small{font-size:.87rem;font-weight:600}.feature h2{font-size:1.25rem;margin:1rem 0 .38rem;line-height:1.26}.feature p{margin:0;font-size:.97rem}
+.endnote{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between;border-top:1px solid var(--line);margin-top:1.55rem;padding-top:1.15rem;font-size:.89rem;color:var(--sub)}
+.endnote span{flex:1 1 70%}
+#install{padding-inline:1rem;font-weight:650}
+#textDesk{padding-top:2.2rem}.deskgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin-top:1.5rem}
+#tryText,#count{color:var(--accent)}.deskgrid textarea{line-height:1.5;margin-top:.55rem}
+.actions{gap:.48rem}
+#rules .actions button{padding:.5rem .7rem}.pane .pickers label{min-width:8rem}
+.lhead h1{margin-bottom:.3rem}
+#output details{overflow-wrap:anywhere}#rules select{max-width:100%}#modes{margin-top:1.15rem}
+#lite .note{max-width:100%}.feature:lang(ko){word-break:keep-all}
+@media(max-width:1000px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){.features,.deskgrid{grid-template-columns:100%}.feature{padding:1.15rem}.feature h2{margin:.6rem 0 .22rem}.endnote span{flex-basis:100%}header nav button{padding:.35rem .25rem}.bottomNav{font-size:.8rem}.actions button{padding:.6rem .68rem}.brand{margin:0}.sourceTop summary{font-size:.91rem}}

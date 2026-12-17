@@ -96,7 +96,7 @@ function zipStore(entries){
  let output=[],directory=[],offset=0,dirSize=0;
  function head(n,list){const a=new Uint8Array(n),view=new DataView(a.buffer);for(const [i,v,b] of list)b?view.setUint32(i,v,true):view.setUint16(i,v,true);return a}
  for(const [path,text] of entries){
-  const name=utf8.encode(path),data=utf8.encode(text),hash=crc(data);
+  const name=utf8.encode(path),data=text instanceof Uint8Array?text:utf8.encode(text),hash=crc(data);
   const fields=[[4,20],[6,2048],[12,33],[14,hash,1],[18,data.length,1],[22,data.length,1],[26,name.length]];
   const l=head(30,[[0,0x04034b50,1],...fields]),d=head(46,[[0,0x02014b50,1],[4,20],...fields.map(([i,v,b])=>[i+2,v,b]),[42,offset,1]]);
   output.push(l,name,data);directory.push(d,name);offset+=30+name.length+data.length;dirSize+=46+name.length

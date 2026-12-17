@@ -5,13 +5,13 @@ function routeLanguage(search,device='en'){
  const query=new URLSearchParams(search).get('lang'),local=device.slice(0,2).toLowerCase();
  return supported.includes(query)?query:supported.includes(local)?local:'en'
 }
-function routePage(hash){return hash==='#tool'?'tool':'case'}
+function routePage(hash){return ['#tool','#lookup','#sum','#split','#text','#compose'].includes(hash)?hash.slice(1):'guide'}
 function sharedURL(href,language,view){
  const url=new URL(href);
  if(!['https:','http:'].includes(url.protocol))return '';
  const clean=new URL(url.pathname,url.origin);
  clean.searchParams.set('lang',routeLanguage('?lang='+encodeURIComponent(language)));
- clean.hash=view==='tool'?'tool':'case';
+ clean.hash=routePage('#'+view);
  return clean.href
 }
 function syncLocation(){

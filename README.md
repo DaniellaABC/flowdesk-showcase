@@ -1,48 +1,29 @@
 # FlowDesk Lite
 
-**Excel consolidation for operations teams · 跨表汇总与分发助手**
+**Everyday spreadsheet and text tools by Dongyue Zhou**
+[Open in English](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#guide) · [中文功能指南](https://daniellaabc.github.io/flowdesk-showcase/?lang=zh#guide) · [Français](https://daniellaabc.github.io/flowdesk-showcase/?lang=fr#guide) · [한국어](https://daniellaabc.github.io/flowdesk-showcase/?lang=ko#guide)
 
-[Try Excel Lite](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#tool) · [中文体验](https://daniellaabc.github.io/flowdesk-showcase/?lang=zh#tool) · [Case study](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#case) · [한국어](https://daniellaabc.github.io/flowdesk-showcase/?lang=ko#tool) · [Français](https://daniellaabc.github.io/flowdesk-showcase/?lang=fr#tool)
+I built FlowDesk to reduce the time people spend copying values between spreadsheets and rewriting the same messages. Choose a tool and use a sample or your own files. No account, Python installation or repository download is needed.
 
-## 76 units. Seven boxes or eight?
+| Need | Open a tool | Result |
+| --- | --- | --- |
+| Align different column names and remove duplicate rows | [Combine sheets](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#tool) | One Excel workbook |
+| Bring in related fields by one or more keys | [Match columns](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#lookup) | Workbook with match status |
+| Add values or multiply two fields before summing | [Group and calculate](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#sum) | Summary and detail sheets |
+| Separate a table by a column | [Split files](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#split) | ZIP with up to 100 workbooks |
+| Remove empty lines, spaces and duplicates | [Clean a list](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#text) | Clipboard or text file |
+| Use a template with a header like {Name} | [Personalize messages](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#compose) | Drafts for review. Nothing is sent |
 
-I built FlowDesk after repeatedly moving order lines between spreadsheets in materials planning. The arithmetic was easy to automate. The useful question was whether two orders could share a box.
+## 中文使用说明
 
-| Item | Required by order | Units per box | Pooled by item | Separate orders |
-|---|---|---:|---:|---:|
-| M-01 | 24, 6 and 10 | 10 | 4 | 5 |
-| M-02 | 24 and 12 | 12 | 3 | 3 |
-| **Total** | **76 units** | | **7 boxes** | **8 boxes** |
+打开功能指南，点击任意一项就可以开始。支持自选文件，也可用虚构示例试用。顶部可以切换工作台、语言、字号和深浅色。用“分享链接”邀请别人打开同一项功能。可以收藏网址，也可在支持安装的浏览器中选择“安装到电脑”。
 
-All orders in this example are fictional. Choose a packing rule on the case page to check its effect. The downloadable example uses pooling.
+普通明细表支持 .xlsx 和 UTF-8 CSV。每批最多 16 份文件、合计 12 MB、48 张有效表、约 25 万个单元格，单表另有大小限制。默认选择每份文件中第一张非空可见表。隐藏行计入数据。公式仅读取已保存的计算结果，日期可能显示为序号，保留前导零的编号应使用文本。新文件保存数据值，原始格式和宏不会复制。匹配时对照表的键必须非空且唯一。使用前请遵守所在单位的数据管理要求。
 
-## Try it in a minute
+## Privacy and scope
 
-1. Open **Excel Lite** and choose **Try sample**. Two small workbooks load in your browser.
-2. Group by **Item**, select **Qty** as the value, then multiply by **Usage**. Look for 40 and 36.
-3. Export the workbook to inspect the summary and all five detail rows. Try **Merge rows** to see the combined input.
-4. Use **Share** to copy a link to the active view in your preferred language. Only the view and language travel with it. Your files and results stay in your tab.
+Files and text are processed in memory in your browser. Only display preferences and public app assets are stored for reuse. Refreshing clears the batch. The site host receives standard page requests. Share links only specify the selected tool and language.
 
-The case study illustrates template updates in a separate desktop pilot. Lite supports sheet and header selection, column alignment, optional duplicate removal, multiplication, grouping and Excel export. No Python, account or model is required to use Lite.
+Use regular rectangular .xlsx or UTF-8 CSV files, up to 16 files and 12 MB total. Hidden rows count. Formulas require cached values and dates can appear as serials. Keep leading-zero IDs as text. Exports contain values. Matching requires unique nonblank reference keys and keeps unmatched source rows visible. Check the output before using it. The public web edition runs offline after caching or as a separate standalone HTML. Advanced local integrations are outside the scope of Lite.
 
-## 中文说明
-
-我在物料计划工作中需要反复合并订单、核对用量。FlowDesk 把这些步骤做成了浏览器工具。打开**表格助手**，点**试用示例**，两张表中的 5 行订单会汇总为两种物料，需求量分别为 40 和 36。若仓库允许同料合箱，一共需要 7 箱。若必须按订单分箱，就需要 8 箱。
-
-- 自带文件时，选择普通明细表，展开工作表设置，调整表头行并把同义列改成相同名称。
-- 分组汇总会按行相乘再合计。导出文件中的 Summary 和 Data 工作表可供复核。
-- 分享按钮只复制页面和语言链接。工作文件、表格内容和计算结果不随链接分享。
-- **反馈**请用虚构数据描述现象和预期。请勿把真实文件、截图、客户资料或账号贴到公开 Issue 中。
-
-## Scope and privacy
-
-The app reads local files in memory without a spreadsheet upload endpoint or analytics. GitHub Pages serves the static assets. Use permitted, sanitized copies and verify totals. Up to 16 files and 12 MB per batch, with additional worksheet size limits. Lite accepts simple .xlsx and UTF-8 CSV tables. Hidden rows count. Cached formulas and raw date serials can differ from formatted Excel displays. Store identifiers as text. Original formatting, macros and merged-cell fill-down are outside this tool's scope.
-
-## Maintenance
-
-- No build step for the website. Edit the [static sources](docs/) and preview [docs/index.html](docs/index.html) locally.
-- Run `node tests/check.cjs` with Node 22 or later for a dependency-free smoke test.
-- Optionally run `python tools/offline.py` with Python 3.10 or later to produce two standalone HTML files in `dist/`.
-- See [maintenance notes](MAINTENANCE.md) and [release history](CHANGELOG.md).
-
-**Dongyue Zhou** · Business analysis, workflow design and testing · AI-assisted development.
+See [maintenance](MAINTENANCE.md) for the release process.

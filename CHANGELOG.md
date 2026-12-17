@@ -1,8 +1,12 @@
-# Release history
+# Release notes
 
-## Lite 1.0.0 · 2026-12-16
+## 2.0 · Office tools
 
-- First GitHub edition with four interface languages, two themes and three text sizes.
-- Added direct links for the case study and Excel workspace. The Share button copies only the current view and language.
-- Separated spreadsheet I/O, calculations, presentation and synthetic fixtures so the working site can be updated file by file.
-- Added a local smoke test and an optional offline export script.
+- A four-language feature guide opens six working tools directly.
+- Added composite reference matches, split XLSX downloads, list cleanup and personalized text.
+- Added install support, an offline app shell, a portable HTML build and local display settings.
+- Preserved the original spreadsheet entry point. Old case-study links now open the feature guide.
+
+## 1.0
+
+Initial spreadsheet consolidation, previews, summary downloads and localized sharing.
