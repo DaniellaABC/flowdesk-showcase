@@ -82,3 +82,7 @@ button:hover{filter:brightness(1.09)}button:disabled{opacity:.42;cursor:default}
 #languages{max-width:min(680px,95vw)}#languages p{line-height:1.65}
 
 #desktop{background:var(--accent);color:var(--on);border-radius:10px;padding:.6rem 1rem}.portalbar{gap:1.1rem} .endnote span{flex-basis:52%}
+.memstrip{justify-content:flex-end;margin:0 0 .65rem;flex-wrap:wrap}
+.memstrip button{font-size:.9rem;padding:.35rem .85rem;min-height:2rem}
+#localPanel code{overflow-wrap:anywhere}#localPanel .actions{flex-wrap:wrap}
+#localPanel label{display:flex;gap:.6rem}#localPanel input[type=checkbox]{width:1.2rem;min-width:1.2rem}

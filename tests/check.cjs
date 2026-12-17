@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
 const docs=path.join(__dirname,'..','docs');
 const index=fs.readFileSync(path.join(docs,'index.html'),'utf8');
 const scripts=Array.from(index.matchAll(/<script src="(.+?)">/g),m=>fs.readFileSync(path.join(docs,m[1]),'utf8'));
-assert.equal(scripts.length,8);
+assert.equal(scripts.length,9);
 assert(index.includes("connect-src 'none'"));
 const nodes=new Map();
 function node(id){

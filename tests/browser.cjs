@@ -19,6 +19,13 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
  for(const task of ['text','compose']){
   await go(task);await p.click('#tryText');await snap(task,'.deskgrid');await snap(task+'panel','.deskgrid>.pane:nth-child(2)')
  }
+ await p.click('#remember');await p.check('#keepDraft');await p.click('#keepHere');
+ const id=await p.textContent('#localID');assert.match(id,/^FD-L-/);
+ await p.click('#closeLocal');await p.fill('#source','Name\tTopic\nLina\tPoetry');await p.reload();
+ assert((await p.inputValue('#source')).includes('Poetry'));await p.click('#remember');assert.equal(await p.textContent('#localID'),id);
+ await p.uncheck('#keepDraft');await p.click('#keepHere');await p.click('#closeLocal');await p.reload();assert.equal(await p.inputValue('#source'),'');
+ await go('guide');await p.click('#continueWork');await p.waitForSelector('#source');
+ await p.click('#remember');p.once('dialog',d=>d.accept());await p.click('#forgetHere');await p.reload();assert.equal(await p.evaluate(()=>localStorage.getItem('flowdesk:remember-v1')),null);
  await go('guide');await p.setViewportSize({width:410,height:900});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.context().setOffline(true);await p.reload();await p.waitForSelector('.features');
  console.log('Verified language import, offline reload, mobile layout and XLSX/ZIP downloads')

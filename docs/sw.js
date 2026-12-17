@@ -1,7 +1,7 @@
 // Cache only the published app shell. Never intercept files, exports or requests to other hosts.
-const prefix='flowdesk-lite-office-',version=prefix+'2.1.3';
+const prefix='flowdesk-lite-office-',version=prefix+'2.2.0';
 const shell=['index.html','manifest.json','icon192.png','icon512.png',
- ...['base.css','layout.css','examples.js','fixtures.js','excelio.js','labels.js','links.js','lite.js','story.js','start.js'].map(n=>'assets/'+n)];
+ ...['base.css','layout.css','examples.js','fixtures.js','excelio.js','labels.js','links.js','lite.js','story.js','memory.js','start.js'].map(n=>'assets/'+n)];
 const base=self.registration.scope;
 const allowed=new Set(shell.map(p=>new URL(p,base).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

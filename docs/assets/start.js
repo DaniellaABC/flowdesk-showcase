@@ -36,7 +36,7 @@ function draw(){
   mode=page==='tool'?'merge':page;renderLite()
  }
  txt('privacy',tr('文件和文本只在此浏览器中处理。刷新会清空工作区，分享链接仅包含工具和语言。','Files and text stay in this browser. Refreshing clears your work. Shared links contain only the tool and language.','Vos données restent dans ce navigateur. Actualiser efface le travail. Seuls l’outil et la langue sont partagés.','파일과 텍스트는 브라우저에서만 처리됩니다. 새로고침하면 작업이 지워지고 링크에는 도구와 언어만 포함됩니다.'));
- showShare();setupInstall()
+ showShare();setupInstall();deviceMemory.paint()
 }
 function settings(){
  try{localStorage.setItem('flowdesk:settings',JSON.stringify({lang,theme,size}))}catch{}
@@ -48,5 +48,6 @@ byId('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';settings()};
 window.addEventListener('hashchange',()=>{page=routePage(location.hash);draw();window.scrollTo(0,0)});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;setupInstall()});
 window.addEventListener('appinstalled',()=>{byId('install').hidden=true});
+deviceMemory.init();
 draw();
 if(appHost&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
