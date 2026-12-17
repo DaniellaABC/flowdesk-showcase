@@ -1,0 +1,26 @@
+const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({channel:'chrome'}),p=await b.newPage({viewport:{width:1440,height:1020},deviceScaleFactor:1.25});
+ try{
+ p.setDefaultTimeout(5000);fs.mkdirSync('evidence',{recursive:true});
+ const snap=(name,selector)=>p.locator(selector).screenshot({path:'evidence/'+name+'.png'});
+ const go=(v,lang='en')=>p.goto('http://localhost:8422/?lang='+lang+'#'+v);
+ await go('guide');await snap('cover','body');await snap('grid','.features');
+ await p.click('#addLang');const file=p.waitForEvent('download');await p.click('#template');
+ const path=await (await file).path();const v=JSON.parse(fs.readFileSync(path,'utf8'));
+ assert.equal(v.code,'es');await p.setInputFiles('#langFile',{name:'es.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(v))});
+ await p.getByText('Guía de funciones',{exact:true}).waitFor();await p.reload();await p.selectOption('#lang','es');await p.getByText('Guía de funciones',{exact:true}).waitFor();
+ await p.selectOption('#lang','en');await p.click('#addLang');await snap('language','#languages');await p.click('#leave');
+ for(const task of ['tool','lookup','sum','split']){
+  await p.reload();await go(task);await p.click('#sample');await p.waitForSelector('#output table');
+  await snap(task,'#output');await snap(task+'panel','.litegrid>.pane:nth-child(2)');
+  const dl=p.waitForEvent('download');await p.click('#downloadLite');assert((await dl).suggestedFilename().endsWith(task==='split'?'.zip':'.xlsx'))
+ }
+ for(const task of ['text','compose']){
+  await go(task);await p.click('#tryText');await snap(task,'.deskgrid');await snap(task+'panel','.deskgrid>.pane:nth-child(2)')
+ }
+ await go('guide');await p.setViewportSize({width:410,height:900});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ await p.evaluate(()=>navigator.serviceWorker.ready);await p.context().setOffline(true);await p.reload();await p.waitForSelector('.features');
+ console.log('Verified language import, offline reload, mobile layout and XLSX/ZIP downloads')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e.message);process.exitCode=1})

@@ -1,0 +1,31 @@
+name: Office browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**','tests/**','.github/workflows/office-checks.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/check.cjs
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - name: Run visual and download checks with fictional inputs
+        run: |
+          python3 -m http.server 8422 --bind 127.0.0.1 --directory docs >/dev/null 2>&1 &
+          node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-evidence
+          path: evidence/*.png
+          retention-days: 7
