@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.1 · Language packs and desktop distribution
+
+Added local language import, a verified Windows release and access to the separate survey and account site.
+
 ## 2.0 · Office tools
 
 - A four-language feature guide opens six working tools directly.

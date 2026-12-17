@@ -14,7 +14,15 @@ I built FlowDesk to reduce the time people spend copying values between spreadsh
 | Remove empty lines, spaces and duplicates | [Clean a list](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#text) | Clipboard or text file |
 | Use a template with a header like {Name} | [Personalize messages](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#compose) | Drafts for review. Nothing is sent |
 
+## Windows desktop and optional accounts
+
+[Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.0/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/tag/v7.0.0) · [Account](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#account) · [Feedback](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#feedback)
+
+The unsigned 7.0 Windows preview bundles its runtime, lets you choose an installation folder, and includes a Start menu shortcut and an uninstaller. The public web tools remain available to guests. The separate membership site offers voluntary registration with your ChatGPT account, opt-in export counts and a survey. Real charging is off. In either workspace you can add a local language pack from the language menu.
+
 ## 中文使用说明
+
+Windows 安装程序为未签名预览版，请核对下载来源和校验值。使用“添加语言”下载模板或导入翻译。会员中心和反馈问卷需要联网，只有在会员工作台主动开启统计后才会记录成功发起的导出操作。真实收款暂未开放。
 
 打开功能指南，点击任意一项就可以开始。支持自选文件，也可用虚构示例试用。顶部可以切换工作台、语言、字号和深浅色。用“分享链接”邀请别人打开同一项功能。可以收藏网址，也可在支持安装的浏览器中选择“安装到电脑”。
 

@@ -13,6 +13,10 @@
  assert.throws(()=>transformText({source:'Name,Day\nZ,Mon',pattern:'{X}'},true));
  assert.throws(()=>transformText({source:'Name,Day\nZ,',pattern:'{Day}'},true));
  assert.equal(h('<b>'), '&lt;b&gt;');
+ const sample=readPack({code:'es',name:'Español',strings:{'功能指南':'Guía'}});
+ packs.es=sample;lang='es';assert.equal(featureNames().guide,'Guía');assert.equal(featureNames().sum,'Group & calculate');
+ assert.throws(()=>readPack({code:'en',name:'invalid',strings:{'功能指南':'abc'}}));
+ assert.throws(()=>readPack({code:'it',name:'x',strings:{'功能指南':'<img>'}}));
  lang='en';page='tool';draw();
  const csv=(n,s)=>new File([s],n+'.csv');
  await readBatch([csv('a','Team,Hours,Cost\nA,2,4\nA,2,4\nB,5,6'),csv('b','Dept,Hours,Cost\nA,3,8\nC,2,9')],false);

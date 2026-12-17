@@ -77,3 +77,8 @@ button:hover{filter:brightness(1.09)}button:disabled{opacity:.42;cursor:default}
 #lite .note{max-width:100%}.feature:lang(ko){word-break:keep-all}
 @media(max-width:1000px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:730px){.features,.deskgrid{grid-template-columns:100%}.feature{padding:1.15rem}.feature h2{margin:.6rem 0 .22rem}.endnote span{flex-basis:100%}header nav button{padding:.35rem .25rem}.bottomNav{font-size:.8rem}.actions button{padding:.6rem .68rem}.brand{margin:0}.sourceTop summary{font-size:.91rem}}
+.portalbar{margin:1rem 0;gap:1.6rem}.portalbar a,#addLang{color:var(--accent);font-weight:600;font-size:.95rem}
+.portalbar a{text-decoration:none}.portalbar a:hover{text-decoration:underline}.endnote span{flex-basis:50%}
+#languages{max-width:min(680px,95vw)}#languages p{line-height:1.65}
+
+#desktop{background:var(--accent);color:var(--on);border-radius:10px;padding:.6rem 1rem}.portalbar{gap:1.1rem} .endnote span{flex-basis:52%}

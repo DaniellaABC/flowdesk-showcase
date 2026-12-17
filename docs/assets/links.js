@@ -1,7 +1,7 @@
 'use strict';
 // Only route and language ever enter a shared URL. The current batch lives in memory.
 function routeLanguage(search,device='en'){
- const supported=['zh','en','fr','ko'];
+ const supported=supportedLanguages();
  const query=new URLSearchParams(search).get('lang'),local=device.slice(0,2).toLowerCase();
  return supported.includes(query)?query:supported.includes(local)?local:'en'
 }
