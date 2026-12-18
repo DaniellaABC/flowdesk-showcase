@@ -14,7 +14,9 @@ I built FlowDesk to reduce the time people spend copying values between spreadsh
 | Remove empty lines, spaces and duplicates | [Clean a list](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#text) | Clipboard or text file |
 | Use a template with a header like {Name} | [Personalize messages](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#compose) | Drafts for review. Nothing is sent |
 
-## Windows desktop and optional accounts
+## Windows 桌面版与账号 / Windows desktop and optional accounts
+
+[中文下载页及安装说明](https://daniellaabc.github.io/flowdesk-showcase/download.html) · 新版安装向导支持简体中文、英文和法文。
 
 [Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest/download/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest) · [Account](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#account) · [Feedback](https://flowdesk-office-club.stripycarrot16.chatgpt.site/?lang=en#feedback)
 

@@ -1,5 +1,5 @@
 // Cache only the published app shell. Never intercept files, exports or requests to other hosts.
-const prefix='flowdesk-lite-office-',version=prefix+'2.2.2';
+const prefix='flowdesk-lite-office-',version=prefix+'2.2.3';
 const shell=['index.html','manifest.json','icon192.png','icon512.png',
  ...['base.css','layout.css','examples.js','fixtures.js','excelio.js','labels.js','links.js','lite.js','story.js','memory.js','start.js','email.js'].map(n=>'assets/'+n)];
 const base=self.registration.scope;

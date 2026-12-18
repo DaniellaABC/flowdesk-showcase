@@ -67,6 +67,11 @@ function paintLanguages(){
  }
  txt('addLang','＋ '+tr('添加语言','Add language','Ajouter une langue','언어 추가'));
  byId('addLang').onclick=managePacks;
+ const dl=byId('desktop');
+ if(!dl.dataset.release)dl.dataset.release=dl.href;
+ const pageCN=lang==='zh'&&['daniellaabc.github.io','localhost'].includes(location.hostname)&&location.protocol!=='file:'&&document.querySelector?.('script[src="assets/start.js"]');
+ dl.href=pageCN?'./download.html':dl.dataset.release;
+ dl.target=pageCN?'_blank':'_self';dl.rel='noopener noreferrer';
  txt('desktop',tr('下载 Windows 版 · x64','Download for Windows · x64','Télécharger pour Windows · x64','Windows 다운로드 · x64'));txt('account',tr('会员中心','Account','Mon compte','계정'));txt('survey',tr('反馈问卷','Feedback','Donner un avis','의견 보내기'))
 }
 function managePacks(){

@@ -5,6 +5,18 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
  p.setDefaultTimeout(5000);fs.mkdirSync('evidence',{recursive:true});
  const snap=(name,selector)=>p.locator(selector).screenshot({path:'evidence/'+name+'.png'});
  const go=(v,lang='en')=>p.goto('http://localhost:8422/?lang='+lang+'#'+v);
+ await go('guide','zh');
+ assert.equal(await p.getAttribute('#desktop','href'),'./download.html');
+ await p.goto('http://localhost:8422/download.html');
+ assert.equal(await p.getAttribute('#get','href'),'https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.3/FlowDesk-Setup.exe');
+ assert.match(await p.textContent('#digest'),/^[0-9a-f]{64}$/);
+ await snap('download-zh','body');
+ await p.locator('summary').click();
+ await p.setInputFiles('#file',{name:'test.exe',mimeType:'application/octet-stream',buffer:Buffer.from('invalid')});
+ assert.match(await p.textContent('#state'),/不一致/);
+ await p.setViewportSize({width:360,height:810});
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ await p.setViewportSize({width:1440,height:1020});
  await go('guide');await snap('cover','body');await snap('grid','.features');
  await p.click('#addLang');const file=p.waitForEvent('download');await p.click('#template');
  const path=await (await file).path();const v=JSON.parse(fs.readFileSync(path,'utf8'));
