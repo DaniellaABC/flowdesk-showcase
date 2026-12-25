@@ -50,4 +50,18 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 window.addEventListener('appinstalled',()=>{byId('install').hidden=true});
 deviceMemory.init();
 draw();
-if(appHost&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(appHost&&'serviceWorker' in navigator){
+ const workers=navigator.serviceWorker;
+ let first=!workers.controller;
+ workers.addEventListener('controllerchange',()=>{
+  if(first){first=false;return}
+  const notice=byId('newVersion');
+  notice.textContent=tr('新版已就绪，请先导出结果，再刷新页面。','Update ready. Export your results before refreshing.','Mise à jour prête. Exportez les résultats avant d’actualiser.','새 버전이 준비되었습니다. 결과를 내보낸 뒤 새로고침하세요.');
+  notice.hidden=false
+ });
+ workers.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  let last=Date.now();
+  const check=()=>{if(!document.hidden&&Date.now()-last>=300000){last=Date.now();reg.update().catch(()=>{})}};
+  document.addEventListener('visibilitychange',check);setInterval(check,300000)
+ }).catch(()=>{})
+}

@@ -35,6 +35,12 @@
  dataSheets[1].rows.push(['A','2','7']);assert.throws(calculateLite);
  matchCols=['Team','Hours'];assert.equal(calculateLite().tables[0].rows[0][3],'7');
  dataSheets[1].rows.push(['','2','7']);assert.throws(calculateLite);
+ clearData();mode='lookup';await readBatch(demoRows('review').map(([name,cols,rows])=>csv(name+'.csv',[cols,...rows].map(r=>r.join(',')).join('\n'))),'review');refIndex=2;
+ const check=calculateLite();
+ assert.deepEqual([check.raw,check.dropped,check.unmatched,check.tables[0].rows.length],[6,1,1,5]);
+ assert.deepEqual(check.tables[0].rows.at(-1).slice(-2),['','Unmatched']);
+ await output('review.xlsx',toXlsx(check.tables));
+ dataSheets[2].rows.push(['Design','B2']);assert.throws(calculateLite,/duplicate reference key/);
  assert.equal(demoFiles('lookup').length,3);
  const example=demoFiles('lookup')[0],open=await unzip(new Uint8Array(await example.arrayBuffer()));
  assert((await open('xl/worksheets/sheet1.xml')).includes('Design'));

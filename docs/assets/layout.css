@@ -94,3 +94,17 @@ button:hover{filter:brightness(1.09)}button:disabled{opacity:.42;cursor:default}
 #mailPanel .actions{flex-wrap:wrap}
 #mailPanel label{font-weight:600}
 #mailPanel [role=status]{font-size:.93rem;line-height:1.5}
+
+.packEditor{padding:.65rem 0}.packEditor .packOptions{display:flex;gap:.65rem;flex-wrap:wrap;margin:.5rem 0}
+.packEditor .packOptions>*{flex:1 1 8em;min-width:0}.packEditor .packOptions button{border:1px solid var(--line);color:var(--accent);background:var(--tint);font-weight:600}
+.packEditor .packOptions .packUse{color:var(--on);background:var(--accent)}
+.packEditor label{display:block;overflow-wrap:anywhere;cursor:default;font-size:.88rem;padding:.32rem 0;text-align:start;color:var(--ink)}
+.packEditor select,.packEditor input{font:inherit;background:var(--canvas);color:var(--ink);width:100%;max-width:100%;min-width:0;border:1px solid var(--line);padding:.45rem;border-radius:8px;margin:.25rem 0 0}
+.packEditor summary{font-weight:600;color:var(--accent);cursor:pointer;padding:.5rem 0}
+.packEditor .packRows{max-height:26vh;overflow:auto;overscroll-behavior:contain;padding-inline-end:.55rem}
+.packEditor p{font-size:.92rem;line-height:1.5;margin:.65rem 0}
+.packEditor .langError:not(:empty){color:var(--ink);background:var(--tint);padding:.5rem}
+
+#newVersion{padding:.6rem 1rem;border-radius:9px;background:var(--tint);color:var(--accent)}
+#survey{color:var(--accent);text-decoration:none;background:var(--tint);font-size:.9rem;padding:.4rem .85rem;border-radius:9px;font-weight:600}
+.memstrip{padding-top:.85rem}#story{padding-top:.2rem}#languages .actions{flex-wrap:wrap}

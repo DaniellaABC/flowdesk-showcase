@@ -69,14 +69,14 @@ function paintLanguages(){
  byId('addLang').onclick=managePacks;
  const dl=byId('desktop');
  if(!dl.dataset.release)dl.dataset.release=dl.href;
- const pageCN=lang==='zh'&&['daniellaabc.github.io','localhost'].includes(location.hostname)&&location.protocol!=='file:'&&document.querySelector?.('script[src="assets/start.js"]');
+ const pageCN=lang==='zh'&&['daniellaabc.github.io','localhost'].includes(location.hostname)&&location.protocol!=='file:'&&document.querySelector?.('script[src$="start.js"]');
  dl.href=pageCN?'./download.html':dl.dataset.release;
  dl.target=pageCN?'_blank':'_self';dl.rel='noopener noreferrer';
- txt('desktop',tr('下载 Windows 版 · x64','Download for Windows · x64','Télécharger pour Windows · x64','Windows 다운로드 · x64'));txt('account',tr('会员中心','Account','Mon compte','계정'));txt('survey',tr('反馈问卷','Feedback','Donner un avis','의견 보내기'))
+ txt('desktop',tr('下载 Windows 版 · x64','Download for Windows · x64','Télécharger pour Windows · x64','Windows 다운로드 · x64'));byId('survey').href='https://daniellaabc.github.io/flowdesk-showcase/feedback.html?lang='+(baseLanguages.includes(lang)?lang:'en');txt('survey',tr('反馈问卷','Feedback','Donner un avis','의견 보내기'))
 }
 function managePacks(){
  const modal=byId('languages');
- modal.innerHTML='<h2>'+tr('添加语言','Add language','Ajouter une langue','언어 추가')+'</h2><p>'+tr('下载 JSON 模板，填写语言代码和名称，翻译右侧英文后导入。未翻译的文字显示英文。语言包保存在此设备。','Download the JSON template. Set the language code and name and translate the English values. Missing entries fall back to English. Saved on this device.','Téléchargez le modèle JSON. Modifiez le code, le nom et les traductions. Les champs manquants restent en anglais. Stockage local.','JSON 양식에서 코드와 이름을 바꾸고 영문을 번역한 후 가져오세요. 누락된 부분은 영어로 표시됩니다. 이 기기에 저장됩니다.')+'</p><div id="packlist"></div><input type="file" id="langFile" accept=".json" hidden><p role="alert" id="packError"></p><div class="actions"><button id="template">'+tr('下载模板','Download template','Modèle','양식 다운로드')+'</button><button id="applyPack" class="primary">'+tr('导入语言包','Import JSON','Importer','가져오기')+'</button><button id="leave">'+tr('关闭','Close','Fermer','닫기')+'</button></div>';
+ modal.innerHTML='<h2>'+tr('添加语言','Add language','Ajouter une langue','언어 추가')+'</h2><p>'+tr('也可用下方按钮交换 JSON 语言包。','Download the JSON template. Set the language code and name and translate the English values. Missing entries fall back to English. Saved on this device.','Téléchargez le modèle JSON. Modifiez le code, le nom et les traductions. Les champs manquants restent en anglais. Stockage local.','JSON 양식에서 코드와 이름을 바꾸고 영문을 번역한 후 가져오세요. 누락된 부분은 영어로 표시됩니다. 이 기기에 저장됩니다.')+'</p><div id="packlist"></div><input type="file" id="langFile" accept=".json" hidden><p role="alert" id="packError"></p><div class="actions"><button id="template">'+tr('下载模板','Download template','Modèle','양식 다운로드')+'</button><button id="applyPack" class="primary">'+tr('导入语言包','Import JSON','Importer','가져오기')+'</button><button id="leave">'+tr('关闭','Close','Fermer','닫기')+'</button></div>';
  function persist(next,code){
   try{localStorage.setItem('fdOfficePacks',JSON.stringify(next))}catch{throw Error('Storage')}
   for(const k of Object.keys(packs))delete packs[k];Object.assign(packs,next);
@@ -94,7 +94,11 @@ function managePacks(){
   try{if(f.size>600000)throw Error('600 KB');const p=readPack(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));persist({...packs,[p.code]:p},p.code)}
   catch(err){txt('packError',tr('语言包无效或存储不足','Invalid pack or storage full','Fichier incorrect ou stockage plein','잘못된 파일 또는 저장 공간 부족')+' · '+String(err.message).slice(0,60))}
  };
- modal.showModal()
+ editLanguages(modal,phraseBook,packs,tr,raw=>{
+  const p=readPack(raw);persist({...packs,[p.code]:p},p.code)
+ },v=>save(JSON.stringify(v,null,2),'FlowDesk-'+v.code+'.json'));
+ modal.prepend(modal.querySelector('h2'));
+ modal.showModal();modal.scrollTop=0
 }
 // Generated dictionary
 const phraseBook={
@@ -230,3 +234,70 @@ const phraseBook={
 try{for(const raw of Object.values(JSON.parse(localStorage.getItem('fdOfficePacks')||'{}'))){
  try{const p=readPack(raw);packs[p.code]=p}catch{}
 }}catch{}
+
+// The editor builds labels and fields as text. No workspace data is read.
+function editLanguages(host,dict,installed,translate,apply,saveFile){
+ const L=translate, box=document.createElement('section');
+ box.className='packEditor';
+ const add=(target,tag,caption,props={})=>{
+  const el=document.createElement(tag);el.textContent=caption;Object.assign(el,props);target.append(el);return el
+ };
+ const title=L('添加语言','Add language','Ajouter une langue','언어 추가');
+ const choice=add(box,'div','');
+ choice.className='packOptions';
+ const intro=add(box,'p',L('日语和西班牙语提供部分译文。也可以在这里自填译文，留空时显示英文。','Japanese and Spanish include starter translations. Add your own below. Blank entries use English.','Traductions partielles en japonais et espagnol. Les champs vides restent en anglais.','일본어와 스페인어는 일부만 번역됩니다. 빈 항목은 영어로 표시됩니다.'));
+ const presets={
+ ja:{name:'日本語',strings:{}},
+ es:{name:'Español',strings:{}}
+ };
+ const words=[
+ ['Excel 工作台','Excel 作業台','Espacio Excel'],['通用工作台','汎用作業台','Espacio general'],['工具与反馈','ツールとご意見','Herramientas y opiniones'],['更多语言','言語を追加','Más idiomas'],['新建空白流程','新しいフロー','Nuevo flujo'],['文档取字','文書から抽出','Extraer texto'],['团队流程库','チームのフロー','Flujos del equipo'],['导入流程','インポート','Importar'],['导出流程','エクスポート','Exportar'],['保存流程','保存','Guardar'],['清空数据','データを消去','Borrar datos'],['数据来源','データソース','Fuentes'],['处理步骤','処理手順','Pasos'],['预览与输出','プレビューと出力','Vista previa'],['生成步骤','手順を生成','Generar pasos'],['选择来源','データ選択','Fuentes'],['匹配与计算','照合と計算','Cruzar y calcular'],['设置输出','出力設定','Salidas'],['核对与下载','確認と保存','Revisar y descargar'],['我的方案','マイプラン','Mis planes'],['保存方案','プランを保存','Guardar plan'],['预览结果','結果の確認','Vista previa'],['选择来源文件','ファイルを選択','Elegir archivos'],['我的 Excel 汇总','Excel 集計','Mi resumen de Excel'],['把多个 Excel 汇总到一起','複数の Excel をまとめる','Combina varios libros de Excel'],
+ ['语言','言語','Idioma'],['深色','ダーク','Oscuro'],['浅色','ライト','Claro'],['标准','標準','Normal'],['大字','大','Grande'],['特大','特大','Muy grande'],['关闭','閉じる','Cerrar'],['功能指南','機能一覧','Guía de funciones'],['分享链接','リンクを共有','Compartir'],['反馈问卷','ご意見','Comentarios'],['表格工作台','表計算','Hojas de cálculo'],['文本工作台','テキスト','Texto'],['本机记忆','この端末に保存','En este dispositivo'],['今天想处理什么？','今日は何をしますか？','¿Qué quieres hacer hoy?'],['选择一项功能即可开始。可以用自己的文件，也可以先试用示例。','ファイルを選ぶか、サンプルでお試しください。','Elige una herramienta y usa tus archivos o un ejemplo.'],['选列与合并','列を選択して結合','Seleccionar y combinar'],['跨表匹配','表の照合','Cruzar tablas'],['分组与计算','グループ集計','Agrupar y calcular'],['拆分文件','ファイルを分割','Dividir archivos'],['清理文本','テキストを整理','Limpiar texto'],['批量生成文案','メッセージを一括作成','Personalizar mensajes'],['文本','テキスト','Texto'],['结果','結果','Resultado'],['复制全部','すべてコピー','Copiar todo'],['去重','重複を削除','Eliminar duplicados'],['去空行','空行を削除','Omitir líneas vacías'],['整理空格','空白を整理','Ajustar espacios'],['试用示例','サンプルを試す','Probar ejemplo']
+ ];
+ for(const [k,a,b] of words)if(Object.hasOwn(dict,k)){presets.ja.strings[k]=a;presets.es.strings[k]=b}
+ const warning=add(box,'div','',{role:'alert',className:'langError'});
+ const report=()=>warning.textContent=L('请检查语言代码、名称和译文，或确认本机存储空间充足。','Check the language code, name, translation and device storage.','Vérifiez le code, le nom, les traductions et le stockage.','코드, 이름, 번역 및 저장 공간을 확인하세요.');
+ const use=p=>{try{apply(p)}catch{report()}};
+ for(const [code,v] of Object.entries(presets))add(choice,'button',v.name,{type:'button',onclick:()=>use(installed[code]||{...v,code})});
+ const details=add(box,'details','');
+ add(details,'summary',L('自己填写或修改译文','Add or edit translations','Ajouter ou modifier des traductions','직접 번역하거나 수정하기'));
+ const select=add(details,'select','',{'ariaLabel':title});
+ select.add(new Option('＋ '+title,''));
+ for(const v of Object.values(installed))select.add(new Option(v.name,v.code));
+ const pair=add(details,'div','',{className:'packOptions'});
+ function field(parent,label,hint){
+  const el=add(parent,'label',label);
+  return add(el,'input','',{placeholder:hint,autocomplete:'off'})
+ }
+ const code=field(pair,L('语言代码','Code','Code','코드'),'de'),name=field(pair,L('显示名称','Name','Nom','이름'),'Deutsch');
+ const search=field(details,L('查找界面文字','Find a phrase','Chercher une phrase','문구 검색'),'Excel');
+ const items=add(details,'div','',{className:'packRows'});
+ let draft={};
+ function refresh(){
+  items.replaceChildren();
+  const q=search.value.trim().toLowerCase();
+  for(const [k,en] of Object.entries(dict)){
+   if(q&&!(k+' '+en+' '+(draft[k]||'')).toLowerCase().includes(q))continue;
+   const input=field(items,k+' / '+en,'…');
+   input.value=draft[k]||'';input.oninput=()=>{draft[k]=input.value}
+  }
+  if(!items.children.length)add(items,'p',L('无匹配项','No matches','Aucun résultat','검색 결과 없음'));
+  items.scrollTop=0
+ }
+ select.onchange=()=>{
+  const p=installed[select.value];code.value=p?.code||'';code.disabled=!!p;name.value=p?.name||'';draft={...p?.strings};search.value='';refresh()
+ };
+ search.oninput=refresh;details.ontoggle=()=>{if(details.open&&!items.children.length)refresh()};
+ const actions=add(details,'div','',{className:'packOptions'});
+ const submit=exportOnly=>{
+  const id=code.value.trim(),label=name.value.trim();
+  if(!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/.test(id)||id.length>25||['zh','en','fr','ko'].includes(id)||(!select.value&&installed[id])||!label||label.length>36||/[<>&"\x00-\x1f]/.test(label))return report();
+  const strings=Object.fromEntries(Object.entries(draft).filter(([k,v])=>v.trim()&&v!==dict[k]));
+  if(!Object.keys(strings).length||Object.values(strings).some(v=>v.length>1500||/[<>&"\x00-\x1f]/.test(v)))return report();
+  const pack={code:id,name:label,strings};
+  if(exportOnly)saveFile(pack);else use(pack)
+ };
+ add(actions,'button',L('保存并使用','Save and use','Enregistrer et utiliser','저장 후 사용'),{type:'button',className:'packUse',onclick:()=>submit(false)});
+ add(actions,'button',L('导出译文','Export','Exporter','내보내기'),{type:'button',onclick:()=>submit(true)});
+ host.prepend(box)
+}
