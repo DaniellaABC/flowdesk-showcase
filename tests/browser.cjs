@@ -55,6 +55,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
  assert.equal(await p.locator('#output table tbody tr').count(),5);
  assert((await p.textContent('#output table')).includes('未匹配'));
  await snap('mismatch','#output');
+ await p.selectOption('#lang','en');await snap('reviewEnglish','#output');
  await p.uncheck('#unique');assert.equal(await p.locator('#output table tbody tr').count(),6);
  for(const task of ['tool','lookup','sum','split']){
   await p.reload();await go(task);await p.click('#sample');await p.waitForSelector('#output table');

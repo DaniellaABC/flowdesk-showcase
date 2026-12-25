@@ -20,6 +20,7 @@ jobs:
       - run: node tests/check.cjs
       - run: node tests/email.cjs
       - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
       - name: Run visual and download checks with fictional inputs
         run: |
           python3 -m http.server 8422 --bind 127.0.0.1 --directory docs >/dev/null 2>&1 &
@@ -37,3 +38,6 @@ jobs:
           name: browser-test-evidence
           path: evidence/*.png
           retention-days: 7
+      - name: Smoke test published entry points with no user data
+        run: |
+          node tests/published.cjs
