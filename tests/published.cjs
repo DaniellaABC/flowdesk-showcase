@@ -7,7 +7,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   const root='https://daniellaabc.github.io/flowdesk-showcase/';
   p.setDefaultTimeout(12000);
   const requests=[];
-  p.on('request',r=>requests.push(new URL(r.url).host));
+  p.on('request',r=>{const url=new URL(r.url());if(url.protocol==='http:'||url.protocol==='https:')requests.push(url.host)});
   for(const l of ['zh','en']){
    const response=await p.goto(root+'?lang='+l+'#guide');
    assert(response.ok());
