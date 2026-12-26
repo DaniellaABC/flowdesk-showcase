@@ -1,18 +1,19 @@
-## Windows 10 / 11 · 64 位
+## FlowDesk Office 7.0.5 · Windows 10 / 11 x64
 
-[下载 FlowDesk-Setup.exe](https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.4/FlowDesk-Setup.exe)
+[下载 Windows 安装程序](https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.5/FlowDesk-Setup.exe) · [免安装体验常用工具](https://daniellaabc.github.io/flowdesk-showcase/?lang=zh#guide)
 
-- “工具与反馈”与其他工作台共用顶部导航、语言、字号和深浅色。分享链接指向公开网页版。
-- 修复浅色主题下“新建空白流程”的文字对比度。
-- 在语言菜单中选择“更多语言”即可编辑、导入或导出译文。日语、西班牙语提供部分译文，缺失部分回退到英语。
-- [体验反馈](https://daniellaabc.github.io/flowdesk-showcase/feedback.html?lang=zh)可生成私信或邮件草稿，也可以选择公开反馈。
+- 通用工作台默认导出「Excel · 选列副本」。请勾选要交付的列，核对所有结果行和收件范围。还有待核对项时，先处理再导出。
+- 副本只含一张 Data 表，不附加核对记录和系统来源列。所选列的内容不会自动脱敏，收件人能看到这些列的全部结果行。
+- 内部核对工作簿和批量文件仍保留原有信息，导出前新增确认。使用另行配置的本机生成式 AI 前也会提示核对指令和表头。
 
-退出旧版并导出需要保留的流程，再启动新版安装程序。安装语言可选简体中文、English 或 Français。无需另装 Python。测试版尚未签名，Edge 可能显示“发布者未知”。请遵守公司安装规定，有疑问请使用[网页版](https://daniellaabc.github.io/flowdesk-showcase/?lang=zh#guide)。
+升级前请导出需保留的流程，退出旧版，再打开安装程序。独立安装程序尚未签名。请遵守单位安装规定。如无法确认来源，请使用网页版。
 
 ## English
 
-This unsigned preview unifies desktop navigation, fixes the new workflow button in light mode and adds an on-device translation editor with partial Japanese and Spanish translations. Feedback drafts are shared only when you choose a channel and send them. [Try in your browser](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#guide).
+Save a workflow for recurring reports, then choose what goes into each handoff. The general workspace now defaults to a single-sheet Excel copy with only the columns you explicitly select. Review all rows and recipients. Values are not automatically redacted. Internal workbooks, batch exports and the optional local model now ask for confirmation.
+
+Back up your workflows and close the previous version before installing. The standalone installer is unsigned. [Try the web tools](https://daniellaabc.github.io/flowdesk-showcase/?lang=en#guide) · [Send feedback](https://daniellaabc.github.io/flowdesk-showcase/feedback.html?lang=en)
 
 SHA-256
 
-`a466984ee989a0d79a2963392f6b444805be7256718d791aaf791ab7ba3692a1`
+`277e25f8de65e948f81b3315783a3966df405ed40b8b70d388ff0293b32502ef`
