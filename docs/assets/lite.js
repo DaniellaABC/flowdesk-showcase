@@ -143,6 +143,54 @@ async function readBatch(files,demo){
  }catch(e){showProblem(new Error(name+' · '+e.message+(dataSheets.length?lt('。新批次未导入，当前结果仍属于上一次。',' Previous batch retained.',' Lot précédent conservé.',' 이전 자료가 유지됩니다.') : '')))}
  finally{loading=false}
 }
+function reviewWorkbook(tables,groups,unmatched){
+ const sheet=tables[0],dialog=document.createElement('dialog');
+ dialog.className='exportReview';
+ dialog.setAttribute('aria-labelledby','reviewTitle');
+ const copy=!groups&&!unmatched;
+ const ip=lt('已逐行核对数据和收件人','I checked the rows and recipients','J’ai vérifié les lignes et les destinataires','모든 행과 수신자를 확인했습니다');
+ const title=groups?lt('核对批量文件','Review batch','Vérifier les fichiers','일괄 파일 확인'):lt('核对导出范围','Review your export','Vérifier l’export','내보낼 범위 확인');
+ const internal=groups?'ZIP':lt('完整工作簿','Full workbook','Classeur complet','전체 통합 문서');
+ const intro=copy?lt('勾选副本需要的列。只导出首张结果表的所选列，保留所有结果行，内容不会自动脱敏。','Choose columns for a single-sheet copy. All rows from the first result sheet are included. Values are not masked.','Sélectionnez les colonnes du premier tableau. Toutes ses lignes seront incluses, sans masquage.','첫 결과표에서 필요한 열을 선택하세요. 모든 행이 포함되며 값은 가려지지 않습니다.'):
+ groups?lt('压缩包保留分组文件名和各组明细。','The archive includes group names and detailed rows.','L’archive inclut les noms des groupes et leurs données.','압축 파일에 그룹 이름과 상세 내역이 포함됩니다.'):
+ lt('请先处理未匹配的记录，再导出选列副本。仍可下载完整工作簿供内部核对。','Resolve unmatched rows before making a selected copy. The full workbook remains available for review.','Corrigez les lignes sans correspondance avant de choisir les colonnes. Le classeur complet reste disponible pour vérification.','일치하지 않는 행을 먼저 확인하세요. 검토용 전체 파일은 다운로드할 수 있습니다.');
+ const fields=copy?sheet.cols.map((name,i)=>'<label><input type="checkbox" data-result-col="'+i+'"> '+h(name)+'</label>').join(''):'';
+ dialog.innerHTML='<h2 id="reviewTitle">'+h(title)+'</h2><p>'+h(intro)+'</p>'+
+  (copy?'<section class="chooseCols">'+fields+'</section>':'')+
+  '<p class="fullInfo">'+h(lt('完整导出包含全部结果和明细，请仅供内部核对。','Full exports include all results and detail rows for internal review.','L’export complet inclut les résultats et les détails pour un usage interne.','전체 파일에는 내부 검토용 결과와 상세 내역이 모두 포함됩니다.'))+'</p>'+
+  '<label><input type="checkbox" id="reviewOK"> '+h(ip)+'</label><div class="actions">'+
+  (copy?'<button id="saveCopy" class="primary" disabled>'+h(lt('导出选列副本','Save selected columns','Exporter la sélection','선택 열 저장'))+'</button>':'')+
+  '<button id="saveAll" disabled>'+h(internal)+'</button><button id="closeExport">'+h(lt('取消','Cancel','Annuler','취소'))+'</button></div>';
+ document.body.appendChild(dialog);
+ const ack=byId('reviewOK'),full=byId('saveAll'),selected=byId('saveCopy'),sample=exampleMode;
+ const chosen=()=>Array.from(dialog.querySelectorAll('[data-result-col]:checked'),n=>Number(n.dataset.resultCol));
+ dialog.onchange=e=>{
+  if(e.target!==ack)ack.checked=false;
+  full.disabled=!ack.checked;
+  if(selected)selected.disabled=!ack.checked||!chosen().length
+ };
+ const close=()=>dialog.close();
+ dialog.onclose=()=>{window.removeEventListener('hashchange',close);dialog.remove()};
+ window.addEventListener('hashchange',close);
+ byId('closeExport').onclick=close;
+ if(selected)selected.onclick=()=>{
+  const keys=chosen();
+  if(!keys.length||!ack.checked)return;
+  const take=row=>keys.map(i=>row[i]);
+  try{save(toXlsx([{name:'Data',cols:take(sheet.cols),rows:sheet.rows.map(take)}]),'FlowDesk_Selected.xlsx');close()}
+  catch(e){close();showProblem(e)}
+ };
+ full.onclick=async()=>{
+  if(!ack.checked)return;
+  close();
+  try{if(groups)save(await saveGroups(groups),'FlowDesk.zip');
+      else save(toXlsx(tables),'FlowDesk_'+(sample?'Example':'Results')+'.xlsx')}
+  catch(e){showProblem(e)}
+ };
+ dialog.showModal();
+ byId('closeExport').focus()
+}
+
 function liteOutput(){
  const out=byId('output'),btn=byId('downloadLite');
  if(!out||!btn)return;
@@ -154,7 +202,7 @@ function liteOutput(){
    (unmatched!==undefined?'<p class="'+(unmatched?'warn':'')+'">'+lt('未匹配（保留在结果中）','Unmatched (kept in output)','Sans correspondance (conservées)','불일치 (결과에 포함)')+' · '+unmatched+'</p>':'')+
    (missing?'<p class="warn">'+lt('各表所选列不一致，缺少的字段会留空。可将同义列改成相同名称。','Missing columns will be blank. Rename equivalent fields to match.','Colonnes absentes laissées vides. Harmonisez les noms.','없는 열은 공란으로 남습니다. 같은 항목의 이름을 맞추세요.')+'</p>':'')+
    tables.map((t,i)=>{const grid=tbl(t.cols,t.rows.slice(0,12));return i?'<details><summary>Data · '+t.rows.length+'</summary>'+grid+'</details>':grid}).join('')+'<p>'+lt('预览前 12 行，下载含全部结果。','Preview of up to 12 rows. Download includes every row.','Aperçu limité à 12 lignes. Le fichier contient toutes les lignes.','미리보기는 최대 12행입니다. 파일에는 전체 결과가 포함됩니다.')+'</p>';
-  btn.disabled=false;btn.onclick=async()=>{try{if(groups){save(await saveGroups(groups),'FlowDesk.zip');return}save(toXlsx(tables),'FlowDesk_'+(exampleMode?'Example':'Results')+'.xlsx')}catch(e){showProblem(e)}}
+  btn.disabled=false;btn.onclick=()=>reviewWorkbook(tables,groups,unmatched)
  }catch(e){out.innerHTML='<p class="warn">'+h(e.message)+'</p>'}
 }
 function liteRules(){

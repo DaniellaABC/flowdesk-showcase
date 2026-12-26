@@ -27,7 +27,9 @@ const icons={
 function showGuide(){
  const names=featureNames(),desc=descriptions();
  byId('story').innerHTML='<div class="kicker">'+tr('FLOWDESK　/　办公助手','FLOWDESK　/　OFFICE TOOLS','FLOWDESK　/　BUREAUTIQUE','FLOWDESK　/　사무 도구')+'</div><h1>'+tr('今天想处理什么？','What do you need to do?','Que souhaitez-vous faire ?','어떤 작업을 하시겠어요?')+'</h1><p>'+tr('选择一项功能即可开始。可以用自己的文件，也可以先试用示例。','Choose a tool to get started. Bring your own data or try a sample.','Choisissez un outil et utilisez vos données ou un exemple.','기능을 선택한 뒤 직접 데이터를 넣거나 예제를 사용해 보세요.')+'</p><div class="features">'+Object.keys(icons).map(k=>
- '<a class="feature" href="#'+k+'"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg><small>'+(['text','compose'].includes(k)?tr('文本','Text','Texte','텍스트'):'Excel')+'</small><span aria-hidden="true">↗</span></div><h2>'+names[k]+'</h2><p>'+desc[k]+'</p></a>').join('')+'</div>'
+ '<a class="feature" href="#'+k+'"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg><small>'+(['text','compose'].includes(k)?tr('文本','Text','Texte','텍스트'):'Excel')+'</small><span aria-hidden="true">↗</span></div><h2>'+names[k]+'</h2><p>'+desc[k]+'</p></a>').join('')+'</div>'+
+ '<aside class="releaseInfo"><strong>Windows · 7.0.5</strong><span>'+h(tr('每周重复同一套操作？在桌面版保存流程，也可用配置好的本机生成式 AI 起草步骤。网页版已支持导出选列副本。','Save recurring workflows on Windows. An optional local generative AI model can draft the steps. Try selected-column exports here in Lite.','Sur Windows, enregistrez vos processus. Un modèle local d’IA générative peut proposer les étapes. Essayez l’export de colonnes dans Lite.','Windows에서 반복 작업을 저장하고 선택 사항인 로컬 생성형 AI로 단계를 제안받으세요. Lite에서도 선택한 열을 내보낼 수 있습니다.'))+'</span>'+
+ '<a href="'+(lang==='zh'?'https://daniellaabc.github.io/flowdesk-showcase/download.html':'https://github.com/DaniellaABC/flowdesk-showcase/releases/latest')+'" target="_blank" rel="noopener noreferrer">'+h(tr('下载说明','Release notes','Notes de version','릴리스 정보'))+' ↗</a></aside>'
 }
 const drafts={text:{source:'',trim:true,blanks:true,unique:true,join:'\n'},compose:{source:'',pattern:''}};
 function transformText(data,compose){

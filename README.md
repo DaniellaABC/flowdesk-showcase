@@ -20,7 +20,9 @@ I built FlowDesk to reduce the time people spend copying values between spreadsh
 
 [Windows 10/11 x64 installer](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest/download/FlowDesk-Setup.exe) · [Checksums and release notes](https://github.com/DaniellaABC/flowdesk-showcase/releases/latest) · [Feedback](https://daniellaabc.github.io/flowdesk-showcase/feedback.html?lang=en)
 
-The unsigned 7.0 Windows preview bundles its runtime, lets you choose an installation folder, and includes a Start menu shortcut and an uninstaller. The public web tools remain available to guests. Feedback is voluntary. Copy the draft to a LinkedIn message, open it in your mail app or opt into a public GitHub issue. The page never auto-submits. Language settings now offer starter translations in Japanese and Spanish, a phrase editor and JSON exchange.
+Windows 7.0.5 adds a selected-column workbook in the general workspace and confirmation before sharing prompts and headers with an optional, separately configured local model. Lite now lets you select columns from the first result sheet. Both copies include all result rows in those columns. Check values before sharing.
+
+The unsigned 7.0.5 Windows preview bundles its runtime, lets you choose an installation folder, and includes a Start menu shortcut and an uninstaller. The public web tools remain available to guests. Feedback is voluntary. Copy the draft to a LinkedIn message, open it in your mail app or opt into a public GitHub issue. The page never auto-submits. Language settings now offer starter translations in Japanese and Spanish, a phrase editor and JSON exchange.
 
 ## 中文使用说明
 

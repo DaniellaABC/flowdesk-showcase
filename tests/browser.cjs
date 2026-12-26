@@ -35,7 +35,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
  await p.selectOption('#lang','zh');
  assert.equal(await p.getAttribute('#desktop','href'),'./download.html');
  await p.goto('http://localhost:8422/download.html');
- assert.equal(await p.getAttribute('#get','href'),'https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.4/FlowDesk-Setup.exe');
+ assert.equal(await p.getAttribute('#get','href'),'https://github.com/DaniellaABC/flowdesk-showcase/releases/download/v7.0.5/FlowDesk-Setup.exe');
  assert.match(await p.textContent('#digest'),/^[0-9a-f]{64}$/);
  await snap('download-zh','body');
  await p.locator('summary').click();
@@ -60,7 +60,15 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
  for(const task of ['tool','lookup','sum','split']){
   await p.reload();await go(task);await p.click('#sample');await p.waitForSelector('#output table');
   await snap(task,'#output');await snap(task+'panel','.litegrid>.pane:nth-child(2)');
-  const dl=p.waitForEvent('download');await p.click('#downloadLite');assert((await dl).suggestedFilename().endsWith(task==='split'?'.zip':'.xlsx'))
+  const dl=p.waitForEvent('download');await p.click('#downloadLite');
+  assert(await p.isDisabled('#saveAll'));
+  if(task!=='split'){
+   assert.equal(await p.locator('[data-result-col]:checked').count(),0);
+   await p.locator('[data-result-col]').first().check();await p.check('#reviewOK');
+   assert(await p.isEnabled('#saveCopy'));await p.locator('[data-result-col]').nth(1).check();
+   assert(!(await p.isChecked('#reviewOK')));await p.check('#reviewOK');await p.click('#saveCopy')
+  }else{await p.check('#reviewOK');await p.click('#saveAll')}
+  assert((await dl).suggestedFilename().endsWith(task==='split'?'.zip':'.xlsx'))
  }
  for(const task of ['text','compose']){
   await go(task);await p.click('#tryText');await snap(task,'.deskgrid');await snap(task+'panel','.deskgrid>.pane:nth-child(2)')

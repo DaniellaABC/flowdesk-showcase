@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.4 · Review each export
+
+Create a separate workbook with only the columns you select from the first result sheet. Check unmatched records before making that copy. Full downloads and grouped ZIP files ask for confirmation. The download page links to Windows 7.0.5.
+
 ## 2.1 · Language packs and desktop distribution
 
 Added local language import, a verified Windows release and access to the separate survey and account site.
